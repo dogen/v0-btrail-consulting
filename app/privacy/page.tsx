@@ -36,6 +36,11 @@ export default function Page() {
         <li>Netlify hosts this website and may log technical details such as your IP address.</li>
         <li>AgentMail and Google deliver and store email, including contact form messages.</li>
         <li>
+          An AI assistant that helps us manage email also gets a copy of each contact form message.
+          It runs on outside AI services, so please don’t put account numbers or other sensitive
+          details in the form.
+        </li>
+        <li>
           Neon stores portal accounts and the documents you upload. Connections are encrypted, and
           so is the stored data.
         </li>

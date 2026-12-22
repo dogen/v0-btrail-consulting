@@ -3,7 +3,11 @@ import { z } from "zod"
 import { receivesOptions } from "@/lib/marketing-content"
 
 const CONTACT_RECIPIENT = "austin@btrail.io"
-const AGENTMAIL_INBOX = "btrail@agentmail.to"
+// Austin's OpenClaw assistant. Blind copied, so a reply-all never exposes it to
+// the person who wrote in. The privacy page discloses this copy.
+const ASSISTANT_RECIPIENT = "btrail@agentmail.to"
+// Used only by this form.
+const AGENTMAIL_INBOX = "btrail-website@agentmail.to"
 
 const contactSchema = z.object({
   // No line breaks: the name goes into the email subject.
@@ -61,6 +65,7 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         to: [CONTACT_RECIPIENT],
+        bcc: [ASSISTANT_RECIPIENT],
         reply_to: email,
         subject: `btrail.io contact: ${name}`,
         text: lines.join("\n"),
