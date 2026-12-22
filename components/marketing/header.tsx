@@ -8,10 +8,10 @@ import { Menu, X } from "lucide-react"
 const navLinks = [
   { href: "/royalty-owners", label: "Royalty owners" },
   { href: "/working-interest", label: "Working interest" },
+  { href: "/#tracking", label: "Monthly tracking" },
   { href: "/#price", label: "Pricing" },
   { href: "/#records", label: "Your privacy" },
   { href: "/#who", label: "About" },
-  { href: "/#faq", label: "Questions" },
 ]
 
 export function Header() {
@@ -24,11 +24,11 @@ export function Header() {
 
   return (
     <header className="gutter py-4">
-      <div className="flex items-center gap-4 lg:gap-7">
+      <div className="flex items-center gap-4 xl:gap-7">
         <Link href="/" className="text-[25px] font-extrabold tracking-[-0.03em]">
           Btrail
         </Link>
-        <nav aria-label="Main" className="ml-auto hidden gap-6 lg:flex">
+        <nav aria-label="Main" className="ml-auto hidden gap-6 xl:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -40,7 +40,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link href="/portal" className="hidden py-2 underline-offset-[5px] hover:underline sm:block max-lg:ml-auto">
+        <Link href="/portal" className="hidden py-2 underline-offset-[5px] hover:underline sm:block max-xl:ml-auto">
           Client portal
         </Link>
         <Link href={contactHref} className="marketing-button min-h-11! px-4! max-sm:ml-auto">
@@ -48,7 +48,7 @@ export function Header() {
         </Link>
         <button
           type="button"
-          className="-mr-2 grid size-11 place-items-center lg:hidden"
+          className="-mr-2 grid size-11 place-items-center xl:hidden"
           onClick={() => setOpen(!open)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -57,7 +57,7 @@ export function Header() {
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
       </div>
-      <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="mt-3 border-t border-foreground lg:hidden">
+      <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="mt-3 border-t border-foreground xl:hidden">
         {[...navLinks, { href: "/portal", label: "Client portal" }].map((link) => (
           <Link
             key={link.href}

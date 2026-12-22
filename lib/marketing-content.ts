@@ -74,6 +74,77 @@ export const reports: Record<OwnerKind, Report> = {
   },
 }
 
+/**
+ * Monthly tracking price, e.g. "$250 a month". While null, the pricing section
+ * says the fee is available on request.
+ */
+export const monthlyFee: string | null = null
+
+export type MonthlyReport = {
+  subject: string
+  summary: string
+  lines: { well: string; saw: string; amount: string; action: string; flagged: boolean }[]
+}
+
+// Royalty: 3,000 bbl x ($6.40 - $2.10) x 0.01562500 = $201.56
+// Joint interest: 31 extra days x $160.00 x 3.750% = $186.00
+export const monthlyReports: Record<OwnerKind, MonthlyReport> = {
+  royalty: {
+    subject: "April 2026, three wells",
+    summary: "One old error is still open, one deduction needs an explanation, and one well paid correctly.",
+    lines: [
+      {
+        well: "Example 1-12H",
+        saw: "Still paid on the wrong decimal, a month after your correction request.",
+        amount: "$1,785.00 a month",
+        action: "Follow up. A second letter is attached.",
+        flagged: true,
+      },
+      {
+        well: "Example 2-12H",
+        saw: "The transportation deduction jumped from $2.10 to $6.40 a barrel on 3,000 barrels, with no notice.",
+        amount: "$201.56 to you",
+        action: "Ask the operator for the contract behind it.",
+        flagged: true,
+      },
+      {
+        well: "Example 3-12H",
+        saw: "Decimal, barrels, price and deductions all match.",
+        amount: "Nothing owed",
+        action: "No action needed.",
+        flagged: false,
+      },
+    ],
+  },
+  working: {
+    subject: "April 2026, one well",
+    summary: "One old error is still open, one charge can’t be right, and overhead matches your agreement.",
+    lines: [
+      {
+        well: "Workover rig",
+        saw: "Last month’s bill at 5.000% instead of 3.750% hasn’t been credited.",
+        amount: "$600.00",
+        action: "Follow up. A second letter is attached.",
+        flagged: true,
+      },
+      {
+        well: "Light tower rental",
+        saw: "Billed for 62 days in one 31-day month, at $160.00 a day. The arithmetic on the bill is correct. The charge isn’t.",
+        amount: "$186.00 to you",
+        action: "Dispute it. Ask for the rental tickets.",
+        flagged: true,
+      },
+      {
+        well: "Overhead",
+        saw: "The monthly rate matches your operating agreement.",
+        amount: "Nothing owed",
+        action: "No action needed.",
+        flagged: false,
+      },
+    ],
+  },
+}
+
 export type Check = { name: string; compare: string; error: string }
 
 const decimal: Check = {
@@ -137,6 +208,10 @@ const whoSees: Question = {
   q: "Who can see my documents?",
   a: "You and Btrail. Neon stores the files and an AI service from Anthropic reads them for the audit. Operators, buyers and other clients never see them unless you choose to share something.",
 }
+const tracking: Question = {
+  q: "Do I have to sign up for monthly tracking?",
+  a: "No. The audit stands on its own. Many errors repeat or come back, though, so tracking is there if you want someone reading every statement after the audit ends.",
+}
 const lawFirm: Question = {
   q: "Are you a law firm?",
   a: "No. We don’t give legal advice. We do the accounting, and your attorney can use the report.",
@@ -156,6 +231,7 @@ export const questions = {
       a: "It depends on your state, your lease and your contracts. For joint interest bills, standard COPAS terms generally close charges 24 months after the calendar year ends. Your operating agreement may say something different, so we check it first.",
     },
     nothingWrong,
+    tracking,
     lawFirm,
   ],
   royalty: [
@@ -171,6 +247,7 @@ export const questions = {
     whoSees,
     mess,
     nothingWrong,
+    tracking,
     lawFirm,
   ],
   working: [
@@ -188,6 +265,7 @@ export const questions = {
     },
     whoSees,
     nothingWrong,
+    tracking,
     lawFirm,
   ],
 }

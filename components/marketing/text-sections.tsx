@@ -1,11 +1,11 @@
 import Link from "next/link"
 import type { OwnerKind } from "@/lib/marketing-content"
-import { documents } from "@/lib/marketing-content"
+import { documents, monthlyFee } from "@/lib/marketing-content"
 import { Section } from "./section"
 
 function Columns({ items }: { items: { title: string; body: string }[] }) {
   return (
-    <div className="grid gap-x-10 gap-y-7 md:grid-cols-3">
+    <div className={`grid gap-x-10 gap-y-7 ${items.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
       {items.map((item) => (
         <div key={item.title}>
           <h3 className="mb-2 text-[21px] font-bold leading-tight">{item.title}</h3>
@@ -32,6 +32,10 @@ export function HowItWorks() {
           {
             title: "Recovery",
             body: "The report goes to you alone. You decide what the operator sees, and we help you respond to what comes back.",
+          },
+          {
+            title: "Monthly tracking",
+            body: "If you want it, we read every new statement, question the line items that don’t belong, and send you a report each month.",
           },
         ]}
       />
@@ -62,6 +66,16 @@ export function PricingSection() {
         The review is free. The flat fee covers the audit and applies even if we find nothing. The
         20% is owed only after the operator pays you.
       </p>
+      <div className="mt-9 max-w-[62ch] border-t border-white/50 pt-5">
+        <h3 className="mb-2 text-[21px] font-bold leading-tight">
+          Monthly tracking{monthlyFee ? `: ${monthlyFee}` : ""}
+        </h3>
+        <p>
+          Optional, after the audit. It covers reading each new statement, a written report every
+          month, and direct access to the person who prepared it.
+          {!monthlyFee && " Ask for the monthly fee when you request your free review."}
+        </p>
+      </div>
     </Section>
   )
 }
@@ -84,7 +98,8 @@ export function AboutSection() {
       <p className="max-w-[62ch]">
         I started in division orders in 2018: reviewing title opinions, clearing up title
         problems, and running title by hand in Western North Dakota courthouses. I started Btrail
-        because the records that show an underpayment rarely sit in the same place.
+        because the records that show an underpayment rarely sit in the same place. You’ll work with
+        me directly, from the first review through each monthly report.
       </p>
     </Section>
   )
@@ -105,7 +120,7 @@ const protections = [
   },
   {
     title: "Never sold, never passed to an operator",
-    body: "We use your records for your audit. Findings go to you, and to no one else unless you ask or the law requires it.",
+    body: "We use your records only for the work you hire us to do. Findings go to you, and to no one else unless you ask or the law requires it.",
   },
   {
     title: "Checked by a person",

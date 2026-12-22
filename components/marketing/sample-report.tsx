@@ -9,7 +9,7 @@ export function SampleReport({ report }: { report: Report }) {
     ["What happens next?", report.next],
   ] as const
   return (
-    <Section id="report" title="The first page of your report answers four questions" className="bg-muted">
+    <Section id="report" title="The first page of your audit answers four questions" className="bg-muted">
       <article className="bg-card p-6 shadow-[0_14px_34px_-18px_rgb(21_23_28/0.35)] sm:p-11">
         <header className="flex flex-wrap justify-between gap-x-5 gap-y-1 border-b-2 border-foreground pb-3">
           <span className="font-bold">Audit report</span>

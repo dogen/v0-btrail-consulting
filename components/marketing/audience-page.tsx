@@ -1,5 +1,6 @@
 import {
   checks,
+  monthlyReports,
   questions,
   reports,
   statements,
@@ -12,6 +13,7 @@ import { FaqSection } from "./faq-section"
 import { Footer } from "./footer"
 import { Header } from "./header"
 import { HeroSection } from "./hero-section"
+import { MonthlyTracking } from "./monthly-tracking"
 import { SampleReport } from "./sample-report"
 import { DocumentsSection, HowItWorks, PricingSection, RecordsSection } from "./text-sections"
 
@@ -39,6 +41,7 @@ export function AudiencePage({
         <DocumentsSection kind={kind} />
         <RecordsSection />
         <SampleReport report={reports[kind]} />
+        <MonthlyTracking report={monthlyReports[kind]} />
         <HowItWorks />
         <PricingSection />
         <FaqSection questions={questions[kind]} />

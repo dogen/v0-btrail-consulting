@@ -27,7 +27,8 @@ export default function Page() {
       </p>
       <h2>What we use it for</h2>
       <p>
-        We use contact details to answer you. We use your documents to do your audit. We don’t sell
+        We use contact details to answer you. We use your documents to do your audit,
+        and your monthly tracking if you sign up for it. We don’t sell
         your information or use it for advertising.
       </p>
       <h2>Who handles it for us</h2>

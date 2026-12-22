@@ -26,11 +26,11 @@ const kalam = Kalam({
 export const metadata: Metadata = {
   metadataBase: new URL("https://btrail.io"),
   title: {
-    default: "Btrail | Royalty check and joint interest audits for owners",
+    default: "Btrail | Royalty and joint interest audits and tracking",
     template: "%s | Btrail",
   },
   description:
-    "Btrail audits royalty checks and joint interest bills for mineral and working-interest owners. $1,500 flat plus 20% of money you collect. The first review is free.",
+    "Royalty and joint interest audits, with concierge monthly tracking, for mineral and working-interest owners. $1,500 flat plus 20% of money you collect. The first review is free.",
   openGraph: { siteName: "Btrail", type: "website" },
   twitter: { card: "summary_large_image" },
 }
