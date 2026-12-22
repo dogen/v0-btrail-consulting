@@ -56,7 +56,8 @@ export default function Page() {
       </p>
       <h2>Seeing, correcting and deleting your records</h2>
       <p>
-        To see, correct or delete what we hold about you, email{" "}
+        You can delete any document you’ve uploaded from its audit page in the portal. To see, correct
+        or delete anything else we hold about you, email{" "}
         <a href="mailto:austin@btrail.io">austin@btrail.io</a>. When we
         delete something, copies in our providers’ backups are removed on their normal schedule. If
         a legal or accounting duty makes us keep a record, we’ll tell you which one and why.

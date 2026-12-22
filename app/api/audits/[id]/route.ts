@@ -28,3 +28,27 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   }
   return NextResponse.json(audit)
 }
+
+// Permanently deletes an audit with its documents, results, report and
+// activity. Admins only: clients can delete their documents one by one.
+export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const viewer = await requireApiViewer(request)
+  if (viewer instanceof NextResponse) return viewer
+
+  const { id } = await params
+  if (!viewer.isAdmin || !z.string().uuid().safeParse(id).success) {
+    return NextResponse.json({ detail: "Audit not found" }, { status: 404 })
+  }
+
+  // audit_documents and gap_results cascade; activity_events doesn't.
+  const [deleted] = await sql`
+    WITH cleared AS (
+      DELETE FROM activity_events WHERE audit_id = ${id}
+    )
+    DELETE FROM audits WHERE id = ${id} RETURNING id
+  `
+  if (!deleted) {
+    return NextResponse.json({ detail: "Audit not found" }, { status: 404 })
+  }
+  return NextResponse.json({ audit_id: deleted.id })
+}

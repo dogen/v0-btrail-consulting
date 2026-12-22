@@ -53,3 +53,30 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   `
   return NextResponse.json({ document_id: doc.id, filename: doc.filename, size_bytes: doc.size_bytes })
 }
+
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const viewer = await requireApiViewer(request)
+  if (viewer instanceof NextResponse) return viewer
+
+  const { id } = await params
+  if (!z.string().uuid().safeParse(id).success) {
+    return NextResponse.json({ detail: "Audit not found" }, { status: 404 })
+  }
+
+  const [audit] = await sql`
+    SELECT id FROM audits
+    WHERE id = ${id}
+      AND (${viewer.isAdmin}::boolean OR lower(owner_email) = ${viewer.email})
+  `
+  if (!audit) {
+    return NextResponse.json({ detail: "Audit not found" }, { status: 404 })
+  }
+
+  const documents = await sql`
+    SELECT id, filename, size_bytes, uploaded_at
+    FROM audit_documents
+    WHERE audit_id = ${id}
+    ORDER BY uploaded_at, filename
+  `
+  return NextResponse.json(documents)
+}

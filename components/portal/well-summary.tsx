@@ -1,6 +1,4 @@
-import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
 import {
   Table,
   TableBody,
@@ -9,7 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { ArrowRight, MapPin } from "lucide-react"
+import { MapPin } from "lucide-react"
 import { sql } from "@/lib/db"
 
 export async function WellSummary() {
@@ -24,12 +22,6 @@ export async function WellSummary() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle className="text-lg">Well Summary</CardTitle>
-        <Link href="/portal/wells">
-          <Button variant="ghost" size="sm">
-            View All Wells
-            <ArrowRight className="w-4 h-4 ml-1" />
-          </Button>
-        </Link>
       </CardHeader>
       <CardContent>
         {wells.length === 0 ? (

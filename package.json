@@ -10,7 +10,8 @@
     "db:migrate": "node --env-file=.env.local scripts/migrate.mjs",
     "db:seed": "node --env-file=.env.local scripts/seed.mjs",
     "db:wipe-demo": "node --env-file=.env.local scripts/seed.mjs --wipe-demo",
-    "user:create": "node --env-file=.env.local scripts/create-user.mjs"
+    "user:create": "node --env-file=.env.local scripts/create-user.mjs",
+    "user:reset": "node --env-file=.env.local scripts/reset-password.mjs"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "latest",

@@ -127,3 +127,26 @@ export async function getAuditGaps(auditId: string): Promise<GapResultItem[]> {
   if (!res.ok) throw await apiError(res, "Gaps fetch failed")
   return res.json()
 }
+
+export interface AuditDocument {
+  id: string
+  filename: string
+  size_bytes: number
+  uploaded_at: string
+}
+
+export async function listDocuments(auditId: string): Promise<AuditDocument[]> {
+  const res = await fetch(`/api/audits/${auditId}/documents`)
+  if (!res.ok) throw await apiError(res, "Could not load documents")
+  return res.json()
+}
+
+export async function deleteDocument(auditId: string, documentId: string): Promise<void> {
+  const res = await fetch(`/api/audits/${auditId}/documents/${documentId}`, { method: "DELETE" })
+  if (!res.ok) throw await apiError(res, "Could not delete the document")
+}
+
+export async function deleteAudit(auditId: string): Promise<void> {
+  const res = await fetch(`/api/audits/${auditId}`, { method: "DELETE" })
+  if (!res.ok) throw await apiError(res, "Could not delete the audit")
+}

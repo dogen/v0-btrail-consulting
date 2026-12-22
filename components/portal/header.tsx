@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Bell, Search, Menu, User, LogOut } from "lucide-react"
+import { Menu, User, LogOut } from "lucide-react"
 import { PortalMobileNav } from "./mobile-nav"
 import { useSession } from "@/lib/auth-client"
 import { signOutAndLeave } from "@/lib/sign-out"
@@ -32,23 +31,9 @@ export function PortalHeader() {
             >
               <Menu className="w-5 h-5" />
             </button>
-
-            <div className="hidden sm:block relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input
-                placeholder="Search audits, wells, documents..."
-                className="pl-10 w-64 lg:w-80"
-              />
-            </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="relative">
-              <Bell className="w-5 h-5" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-accent rounded-full" />
-              <span className="sr-only">Notifications</span>
-            </Button>
-
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="flex items-center gap-2">

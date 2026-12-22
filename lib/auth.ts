@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth"
 import { Pool } from "pg"
+import { MIN_PASSWORD_LENGTH } from "@/lib/password"
 
 // Email/password auth backed by the same Neon database as the portal data
 // (DATABASE_URL is Neon's pooled connection string, so a tiny pg pool per
@@ -14,6 +15,7 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
     disableSignUp: true,
+    minPasswordLength: MIN_PASSWORD_LENGTH,
   },
   session: {
     expiresIn: 60 * 60 * 24 * 7, // 7 days

@@ -6,11 +6,7 @@ import { cn } from "@/lib/utils"
 import {
   LayoutDashboard,
   FileText,
-  MapPin,
-  BarChart3,
-  FileArchive,
   Settings,
-  HelpCircle,
   X,
 } from "lucide-react"
 import { SignOutButton } from "./sign-out-button"
@@ -18,11 +14,7 @@ import { SignOutButton } from "./sign-out-button"
 const navItems = [
   { href: "/portal", label: "Dashboard", icon: LayoutDashboard },
   { href: "/portal/audits", label: "Audits", icon: FileText },
-  { href: "/portal/wells", label: "Wells & Leases", icon: MapPin },
-  { href: "/portal/reports", label: "Reports", icon: BarChart3 },
-  { href: "/portal/documents", label: "Documents", icon: FileArchive },
   { href: "/portal/settings", label: "Settings", icon: Settings },
-  { href: "/portal/help", label: "Help & Support", icon: HelpCircle },
 ]
 
 interface PortalMobileNavProps {

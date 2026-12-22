@@ -129,7 +129,7 @@ const protections = [
   },
   {
     title: "Deleted when you ask",
-    body: "Email us and we’ll delete your documents. If the law makes us keep something, we’ll tell you what and why.",
+    body: "Delete a document yourself in the portal, or email us and we’ll delete everything. If the law makes us keep something, we’ll tell you what and why.",
   },
 ]
 
