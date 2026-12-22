@@ -1,97 +1,73 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 
 const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#security", label: "Security" },
-  { href: "#formations", label: "Formations" },
-  { href: "#process", label: "Our Process" },
-  { href: "#contact", label: "Contact" },
+  { href: "/royalty-owners", label: "Royalty owners" },
+  { href: "/working-interest", label: "Working interest" },
+  { href: "/#price", label: "Pricing" },
+  { href: "/#who", label: "About" },
+  { href: "/#faq", label: "Questions" },
 ]
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+  // Audience pages have their own form with the right option already picked.
+  const contactHref = ["/royalty-owners", "/working-interest"].includes(pathname)
+    ? "#contact"
+    : "/#contact"
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="max-w-6xl mx-auto px-6 py-4">
-        <nav className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-primary rounded-md flex items-center justify-center">
-              <span className="text-primary-foreground font-semibold text-lg">BT</span>
-            </div>
-            <div className="hidden sm:block">
-              <span className="font-semibold text-foreground">Btrail Revenue</span>
-              <span className="text-muted-foreground text-sm block -mt-1">Consulting</span>
-            </div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors text-sm"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-4">
-            <Link href="/portal" className="hidden sm:block">
-              <Button variant="outline" size="sm">
-                Client Portal
-              </Button>
-            </Link>
-            <Link href="#contact" className="hidden md:block">
-              <Button size="sm">Request Consultation</Button>
-            </Link>
-
-            {/* Mobile Menu Button */}
-            <button
-              className="md:hidden p-2 text-muted-foreground hover:text-foreground"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
+    <header className="gutter py-4">
+      <div className="flex items-center gap-4 lg:gap-7">
+        <Link href="/" className="text-[25px] font-extrabold tracking-[-0.03em]">
+          Btrail
+        </Link>
+        <nav aria-label="Main" className="ml-auto hidden gap-6 lg:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={pathname === link.href ? "page" : undefined}
+              className="py-2 underline-offset-[5px] hover:underline aria-[current=page]:underline"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
+              {link.label}
+            </Link>
+          ))}
         </nav>
-
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-border pt-4">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <div className="flex flex-col gap-2 pt-4 border-t border-border">
-                <Link href="/portal">
-                  <Button variant="outline" className="w-full">
-                    Client Portal
-                  </Button>
-                </Link>
-                <Link href="#contact">
-                  <Button className="w-full">Request Consultation</Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
+        <Link href="/portal" className="hidden py-2 underline-offset-[5px] hover:underline sm:block max-lg:ml-auto">
+          Client portal
+        </Link>
+        <Link href={contactHref} className="marketing-button min-h-11! px-4! max-sm:ml-auto">
+          Free review
+        </Link>
+        <button
+          type="button"
+          className="-mr-2 grid size-11 place-items-center lg:hidden"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+        >
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
+        </button>
       </div>
+      <nav id="mobile-menu" aria-label="Mobile" hidden={!open} className="mt-3 border-t border-foreground lg:hidden">
+        {[...navLinks, { href: "/portal", label: "Client portal" }].map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={() => setOpen(false)}
+            className="block border-b border-border py-3"
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   )
 }

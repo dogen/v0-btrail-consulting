@@ -1,26 +1,38 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Source_Serif_4, IBM_Plex_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+import { Archivo, IBM_Plex_Mono, Kalam } from "next/font/google"
 import "./globals.css"
 
-const sourceSerif = Source_Serif_4({
-  weight: ["400", "500", "600", "700"],
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-source-serif",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 })
 
 const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--font-ibm-plex-mono",
+  preload: false,
+})
+
+// The red-pencil notes on the sample statements.
+const kalam = Kalam({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-kalam",
 })
 
 export const metadata: Metadata = {
-  title: "Btrail Revenue Consulting | Oil & Gas Forensic Auditing",
+  metadataBase: new URL("https://btrail.io"),
+  title: {
+    default: "Btrail | Royalty check and joint interest audits for owners",
+    template: "%s | Btrail",
+  },
   description:
-    "Independent forensic auditing services for oil and gas royalty owners. Specializing in the Green River Formation and Bakken Formation. Recover underpaid royalties with detailed production analysis.",
-  generator: "v0.app",
+    "Btrail audits royalty checks and joint interest bills for mineral and working-interest owners. $1,500 flat plus 20% of money you collect. The first review is free.",
+  openGraph: { siteName: "Btrail", type: "website" },
+  twitter: { card: "summary_large_image" },
 }
 
 export default function RootLayout({
@@ -29,13 +41,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="bg-background">
-      <body
-        className={`${sourceSerif.variable} ${ibmPlexMono.variable} font-serif antialiased`}
-      >
-        {children}
-        <Analytics />
-      </body>
+    <html
+      lang="en"
+      className={`${archivo.variable} ${ibmPlexMono.variable} ${kalam.variable} bg-background`}
+    >
+      <body className="font-sans antialiased">{children}</body>
     </html>
   )
 }

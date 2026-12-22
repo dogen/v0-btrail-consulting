@@ -62,7 +62,7 @@ export function ReportView({ auditId }: ReportViewProps) {
       </CardHeader>
       <CardContent>
         <div
-          className="prose-audit font-serif"
+          className="prose-audit"
           dangerouslySetInnerHTML={{
             __html: markdownToHtml(report.report_markdown),
           }}

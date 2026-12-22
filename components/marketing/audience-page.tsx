@@ -1,0 +1,49 @@
+import {
+  checks,
+  questions,
+  reports,
+  statements,
+  type OwnerKind,
+  type Receives,
+} from "@/lib/marketing-content"
+import { ChecksSection } from "./checks-section"
+import { ContactSection } from "./contact-section"
+import { FaqSection } from "./faq-section"
+import { Footer } from "./footer"
+import { Header } from "./header"
+import { HeroSection } from "./hero-section"
+import { SampleReport } from "./sample-report"
+import { DocumentsSection, HowItWorks, PricingSection } from "./text-sections"
+
+const receives: Record<OwnerKind, Receives> = {
+  royalty: "Royalty checks",
+  working: "Joint interest bills",
+}
+
+/** The two audience pages share a structure and differ only in content. */
+export function AudiencePage({
+  kind,
+  title,
+  intro,
+}: {
+  kind: OwnerKind
+  title: string
+  intro: string
+}) {
+  return (
+    <>
+      <Header />
+      <main>
+        <HeroSection title={title} intro={intro} statement={statements[kind]} />
+        <ChecksSection checks={checks[kind]} />
+        <DocumentsSection kind={kind} />
+        <SampleReport report={reports[kind]} />
+        <HowItWorks />
+        <PricingSection />
+        <FaqSection questions={questions[kind]} />
+        <ContactSection receives={receives[kind]} />
+      </main>
+      <Footer />
+    </>
+  )
+}

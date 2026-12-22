@@ -1,15 +1,22 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
+import { receivesOptions } from "@/lib/marketing-content"
 
 const CONTACT_RECIPIENT = "austin@btrail.io"
 const AGENTMAIL_INBOX = "btrail@agentmail.to"
 
 const contactSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required").max(100),
-  lastName: z.string().trim().min(1, "Last name is required").max(100),
+  // No line breaks: the name goes into the email subject.
+  name: z
+    .string({ required_error: "Name is required" })
+    .trim()
+    .min(1, "Name is required")
+    .max(200)
+    .regex(/^[^\r\n]*$/, "Name must be on one line"),
   email: z.string().trim().email("A valid email is required").max(320),
   phone: z.string().trim().max(40).optional().or(z.literal("")),
-  formation: z.string().trim().max(200).optional().or(z.literal("")),
+  location: z.string().trim().max(200).optional().or(z.literal("")),
+  receives: z.enum(receivesOptions).optional(),
   message: z.string().trim().max(5000).optional().or(z.literal("")),
   // Honeypot: hidden from humans, bots fill it in.
   company: z.string().optional(),
@@ -23,7 +30,7 @@ export async function POST(request: Request) {
       { status: 400 },
     )
   }
-  const { firstName, lastName, email, phone, formation, message, company } = parsed.data
+  const { name, email, phone, location, receives, message, company } = parsed.data
 
   // Honeypot tripped: report success without sending anything.
   if (company) {
@@ -36,12 +43,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ detail: "Contact service unavailable" }, { status: 503 })
   }
 
-  const name = `${firstName} ${lastName}`
   const lines = [
     `Name: ${name}`,
     `Email: ${email}`,
     phone ? `Phone: ${phone}` : null,
-    formation ? `Formation / Basin: ${formation}` : null,
+    receives ? `Receives: ${receives}` : null,
+    location ? `Well location: ${location}` : null,
     "",
     message || "(no message)",
   ].filter((line) => line !== null)

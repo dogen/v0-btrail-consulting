@@ -1,13 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Mail, Phone, MapPin, User } from "lucide-react"
+import { receivesOptions, type Receives } from "@/lib/marketing-content"
 
-export function ContactSection() {
+const field =
+  "w-full min-h-12 border border-white/70 bg-transparent px-3 py-2.5 text-base text-white outline-none focus-visible:ring-[3px] focus-visible:ring-white/60"
+
+export function ContactSection({ receives = "Not sure" }: { receives?: Receives }) {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -16,8 +15,7 @@ export function ContactSection() {
     e.preventDefault()
     setIsSubmitting(true)
     setError(null)
-    const form = e.currentTarget
-    const data = Object.fromEntries(new FormData(form).entries())
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries())
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -37,139 +35,113 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16">
-          <div>
-            <p className="text-accent font-medium mb-3 tracking-wide uppercase text-sm">
-              Get in Touch
+    <section id="contact" className="gutter bg-primary py-14 text-primary-foreground lg:py-24">
+      <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+        <div>
+          <h2 className="text-[clamp(1.75rem,2.9vw,2.5rem)] font-bold leading-[1.06] tracking-[-0.028em]">
+            Request a free review
+          </h2>
+          <p className="mt-4 max-w-[46ch]">
+            Tell us what you receive and what looks off. Don’t send documents yet. We’ll reply with
+            what we need.
+          </p>
+          <address className="mt-6 space-y-1 not-italic">
+            <p>
+              <a href="mailto:austin@btrail.io" className="underline underline-offset-[5px]">
+                austin@btrail.io
+              </a>
             </p>
-            <h2 className="text-3xl md:text-4xl font-semibold text-foreground mb-4 text-balance">
-              Request a complimentary royalty review
-            </h2>
-            <p className="text-muted-foreground text-lg mb-8">
-              Share some basic information about your mineral interests and we&apos;ll 
-              provide an initial assessment of potential recovery opportunities at no cost.
+            <p>
+              <a href="tel:+15128207033" className="underline underline-offset-[5px]">
+                (512) 820-7033
+              </a>
             </p>
-
-            <div className="space-y-6">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center">
-                  <User className="w-5 h-5 text-muted-foreground" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Contact</p>
-                  <p className="text-foreground">Austin Fay</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center">
-                  <Mail className="w-5 h-5 text-muted-foreground" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Email</p>
-                  <p className="text-foreground">austin@btrail.io</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center">
-                  <Phone className="w-5 h-5 text-muted-foreground" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Phone</p>
-                  <p className="text-foreground">(512) 820-7033</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center">
-                  <MapPin className="w-5 h-5 text-muted-foreground" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">Office</p>
-                  <p className="text-foreground">Bismarck, North Dakota</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-card border border-border rounded-lg p-8">
-            {submitted ? (
-              <div className="text-center py-12">
-                <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
-                  <Mail className="w-8 h-8 text-accent" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground mb-2">
-                  Thank you for reaching out
-                </h3>
-                <p className="text-muted-foreground">
-                  We&apos;ll review your information and respond within one business day.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Honeypot field: hidden from humans, catches bots */}
-                <div className="hidden" aria-hidden="true">
-                  <Label htmlFor="company">Company</Label>
-                  <Input id="company" name="company" tabIndex={-1} autoComplete="off" />
-                </div>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="firstName">First Name</Label>
-                    <Input id="firstName" name="firstName" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="lastName">Last Name</Label>
-                    <Input id="lastName" name="lastName" required />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" name="email" type="email" required />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone</Label>
-                  <Input id="phone" name="phone" type="tel" />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="formation">Primary Formation / Basin</Label>
-                  <Input
-                    id="formation"
-                    name="formation"
-                    placeholder="e.g., Bakken, Green River, Permian"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="message">Tell us about your situation</Label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    placeholder="Brief description of your mineral interests and any concerns about your royalty payments..."
-                  />
-                </div>
-
-                <Button type="submit" className="w-full" disabled={isSubmitting}>
-                  {isSubmitting ? "Submitting..." : "Submit Request"}
-                </Button>
-
-                {error && (
-                  <p className="text-sm text-destructive text-center" role="alert">
-                    {error} — or email us directly at austin@btrail.io.
-                  </p>
-                )}
-
-                <p className="text-xs text-muted-foreground text-center">
-                  Your information is kept strictly confidential.
-                </p>
-              </form>
-            )}
-          </div>
+            <p>Bismarck, North Dakota</p>
+          </address>
         </div>
+
+        {submitted ? (
+          <div role="status">
+            <h3 className="text-[21px] font-bold">Your request was sent</h3>
+            <p className="mt-2">We’ll reply by email within one business day.</p>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
+            {/* Honeypot field: hidden from humans, catches bots */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="company">Company</label>
+              <input id="company" name="company" tabIndex={-1} autoComplete="off" />
+            </div>
+            <Field label="Name" htmlFor="name">
+              <input id="name" name="name" required maxLength={200} autoComplete="name" className={field} />
+            </Field>
+            <Field label="Email" htmlFor="email">
+              <input id="email" name="email" type="email" required maxLength={320} autoComplete="email" className={field} />
+            </Field>
+            <Field label="Phone (optional)" htmlFor="phone">
+              <input id="phone" name="phone" type="tel" maxLength={40} autoComplete="tel" className={field} />
+            </Field>
+            <Field label="State or county of the wells (optional)" htmlFor="location">
+              <input id="location" name="location" maxLength={200} className={field} />
+            </Field>
+            <fieldset className="sm:col-span-2">
+              <legend className="mb-1 font-semibold">I receive</legend>
+              <div className="flex flex-wrap gap-x-6">
+                {receivesOptions.map((option) => (
+                  <label key={option} className="flex min-h-11 items-center gap-2">
+                    <input
+                      type="radio"
+                      name="receives"
+                      value={option}
+                      defaultChecked={option === receives}
+                      className="size-5 accent-accent outline-none focus-visible:ring-[3px] focus-visible:ring-white/60"
+                    />
+                    {option}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <Field label="What looks off?" htmlFor="message" className="sm:col-span-2">
+              <textarea id="message" name="message" rows={4} maxLength={5000} className={field} />
+            </Field>
+            <div className="sm:col-span-2">
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="min-h-12 bg-white px-6 font-bold text-primary outline-none hover:bg-white/85 focus-visible:ring-[3px] focus-visible:ring-white/60 disabled:opacity-60"
+              >
+                {isSubmitting ? "Sending..." : "Send request"}
+              </button>
+              {error && (
+                <p className="mt-4" role="alert">
+                  Your request wasn’t sent: {error}. You can email austin@btrail.io instead.
+                </p>
+              )}
+            </div>
+          </form>
+        )}
       </div>
     </section>
+  )
+}
+
+function Field({
+  label,
+  htmlFor,
+  className = "",
+  children,
+}: {
+  label: string
+  htmlFor: string
+  className?: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className={`grid content-end gap-1.5 ${className}`}>
+      <label htmlFor={htmlFor} className="font-semibold">
+        {label}
+      </label>
+      {children}
+    </div>
   )
 }
