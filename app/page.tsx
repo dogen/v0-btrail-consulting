@@ -27,12 +27,12 @@ export default function Page() {
         />
         <AudienceSplit />
         <ChecksSection checks={checks.all} className="pt-0 lg:pt-0" />
+        <RecordsSection />
         <SampleReport report={reports.royalty} />
         <HowItWorks />
         <PricingSection />
         <OwnersOnly />
         <AboutSection />
-        <RecordsSection />
         <FaqSection questions={questions.all} className="lg:pt-0" />
         <ContactSection />
       </main>

@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { FileText, AlertCircle, CheckCircle, Upload, Activity } from "lucide-react"
 import { sql } from "@/lib/db"
 import { timeAgo } from "@/lib/format"
+import type { Viewer } from "@/lib/session"
 
 const kindConfig = {
   complete: { icon: CheckCircle, iconColor: "text-green-600" },
@@ -10,10 +11,12 @@ const kindConfig = {
   info: { icon: FileText, iconColor: "text-accent" },
 }
 
-export async function ActivityFeed() {
+export async function ActivityFeed({ viewer }: { viewer: Viewer }) {
   const activities = await sql`
     SELECT id, kind, title, description, created_at
     FROM activity_events
+    WHERE ${viewer.isAdmin}::boolean
+       OR audit_id IN (SELECT id FROM audits WHERE lower(owner_email) = ${viewer.email})
     ORDER BY created_at DESC
     LIMIT 6
   `

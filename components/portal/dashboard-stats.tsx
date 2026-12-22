@@ -2,17 +2,24 @@ import { Card, CardContent } from "@/components/ui/card"
 import { FileText, DollarSign, MapPin, Clock } from "lucide-react"
 import { sql } from "@/lib/db"
 import { formatCurrency } from "@/lib/format"
+import type { Viewer } from "@/lib/session"
 
-export async function DashboardStats() {
+export async function DashboardStats({ viewer }: { viewer: Viewer }) {
   const [row] = await sql`
+    WITH mine AS (
+      SELECT * FROM audits
+      WHERE (${viewer.isAdmin}::boolean OR lower(owner_email) = ${viewer.email})
+    )
     SELECT
       count(*) FILTER (WHERE status IN ('pending', 'running'))::int AS active_audits,
       coalesce(sum(total_gap) FILTER (WHERE status = 'completed'), 0)::float8 AS total_recovery,
-      (SELECT count(*)::int FROM wells) AS wells_monitored,
-      (SELECT count(DISTINCT lease_name)::int FROM gap_results WHERE lease_name <> '') AS leases,
+      (SELECT count(DISTINCT well_api)::int FROM gap_results
+        WHERE audit_id IN (SELECT id FROM mine)) AS wells_monitored,
+      (SELECT count(DISTINCT lease_name)::int FROM gap_results
+        WHERE lease_name <> '' AND audit_id IN (SELECT id FROM mine)) AS leases,
       avg(extract(epoch FROM completed_at - started_at) / 86400)
         FILTER (WHERE status = 'completed')::float8 AS avg_days
-    FROM audits
+    FROM mine
   `
 
   const stats = [
@@ -29,9 +36,9 @@ export async function DashboardStats() {
       icon: DollarSign,
     },
     {
-      label: "Wells Monitored",
+      label: "Wells Audited",
       value: String(row.wells_monitored),
-      description: row.leases > 0 ? `Across ${row.leases} lease${row.leases > 1 ? "s" : ""}` : "Ready to onboard",
+      description: row.leases > 0 ? `Across ${row.leases} lease${row.leases > 1 ? "s" : ""}` : "None yet",
       icon: MapPin,
     },
     {

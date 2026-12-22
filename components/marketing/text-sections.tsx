@@ -1,3 +1,4 @@
+import Link from "next/link"
 import type { OwnerKind } from "@/lib/marketing-content"
 import { documents } from "@/lib/marketing-content"
 import { Section } from "./section"
@@ -22,7 +23,7 @@ export function HowItWorks() {
         items={[
           {
             title: "Free review",
-            body: "We look at a few recent statements and tell you whether an audit is likely to be worth the cost.",
+            body: "We look at a few recent statements and tell you whether an audit is likely to be worth the cost. We ask only for the pages we need.",
           },
           {
             title: "Audit",
@@ -30,7 +31,7 @@ export function HowItWorks() {
           },
           {
             title: "Recovery",
-            body: "You take the report to the operator with our help, and we help you respond to what comes back.",
+            body: "The report goes to you alone. You decide what the operator sees, and we help you respond to what comes back.",
           },
         ]}
       />
@@ -43,7 +44,7 @@ export function DocumentsSection({ kind }: { kind: OwnerKind }) {
     <Section title="What to have on hand" className="lg:pt-0">
       <Columns items={documents[kind].map((d) => ({ title: d.name, body: d.why }))} />
       <p className="mt-8 max-w-[66ch]">
-        Don’t send anything yet. If your statements come from an online portal, tell us which one,
+        Don’t send anything yet. We’ll set up a private portal account for you first. If your statements come from an online portal, tell us which one,
         because its terms may limit how they can be shared.
       </p>
     </Section>
@@ -67,10 +68,10 @@ export function PricingSection() {
 
 export function OwnersOnly() {
   return (
-    <Section title="We work for owners, never operators" className="lg:pb-0">
+    <Section title="We used to work for operators. Now we work for owners." className="lg:pb-0">
       <p className="max-w-[62ch] text-[21px] leading-[1.45]">
-        Operators have accountants. Btrail’s only clients are the people on the receiving end of the
-        check or the bill.
+        We’ve seen from the operator’s side how decimals get set and checks go out. Now we use that
+        experience for the people who receive the check or the bill.
       </p>
     </Section>
   )
@@ -81,7 +82,7 @@ export function AboutSection() {
     <Section id="who" title="Who does the work">
       <h3 className="mb-2 text-[21px] font-bold leading-tight">Austin Fay, founder</h3>
       <p className="max-w-[62ch]">
-        I’ve worked in division orders since 2018: reviewing title opinions, clearing up title
+        I started in division orders in 2018: reviewing title opinions, clearing up title
         problems, and running title by hand in Western North Dakota courthouses. I started Btrail
         because the records that show an underpayment rarely sit in the same place.
       </p>
@@ -89,25 +90,53 @@ export function AboutSection() {
   )
 }
 
+const protections = [
+  {
+    title: "Only you and Btrail can see your audit",
+    body: "We create each portal account ourselves. Your account opens your audits and no one else’s.",
+  },
+  {
+    title: "Encrypted on the way and in storage",
+    body: "Your uploads travel over an encrypted connection and are stored encrypted with Neon, our database provider.",
+  },
+  {
+    title: "Not used to train AI",
+    body: "An AI service from Anthropic reads your documents. Its terms bar it from training models on what we send.",
+  },
+  {
+    title: "Never sold, never passed to an operator",
+    body: "We use your records for your audit. Findings go to you, and to no one else unless you ask or the law requires it.",
+  },
+  {
+    title: "Checked by a person",
+    body: "Software does the arithmetic. No finding reaches your report until a person has checked it against the document.",
+  },
+  {
+    title: "Deleted when you ask",
+    body: "Email us and we’ll delete your documents. If the law makes us keep something, we’ll tell you what and why.",
+  },
+]
+
 export function RecordsSection() {
   return (
-    <Section id="records" title="Where your records go" className="border-t border-input">
-      <Columns
-        items={[
-          {
-            title: "Stored",
-            body: "Files you upload are stored with Neon, our cloud database provider.",
-          },
-          {
-            title: "Read",
-            body: "An AI service from Anthropic reads them. A person checks every finding.",
-          },
-          {
-            title: "Used",
-            body: "Only for your audit. Findings go to you, and to no one else unless you ask.",
-          },
-        ]}
-      />
+    <Section
+      id="records"
+      title="Your records stay under strict control"
+      className="bg-primary text-primary-foreground"
+    >
+      <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+        {protections.map((item) => (
+          <div key={item.title} className="border-t border-white/40 pt-4">
+            <h3 className="mb-2 text-[21px] font-bold leading-tight">{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-9">
+        <Link href="/privacy" className="font-bold underline underline-offset-[5px]">
+          Read exactly who handles your records
+        </Link>
+      </p>
     </Section>
   )
 }

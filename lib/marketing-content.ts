@@ -133,6 +133,10 @@ const nothingWrong: Question = {
   q: "What if you find nothing wrong?",
   a: "You get a report saying what we checked and that it was right. The flat fee still applies. If the free review suggests an audit isn’t worth paying for, we’ll say so.",
 }
+const whoSees: Question = {
+  q: "Who can see my documents?",
+  a: "You and Btrail. Neon stores the files and an AI service from Anthropic reads them for the audit. Operators, buyers and other clients never see them unless you choose to share something.",
+}
 const lawFirm: Question = {
   q: "Are you a law firm?",
   a: "No. We don’t give legal advice. We do the accounting, and your attorney can use the report.",
@@ -145,6 +149,7 @@ const checksRight: Question = {
 export const questions = {
   all: [
     checksRight,
+    whoSees,
     mess,
     {
       q: "How far back can you go?",
@@ -163,6 +168,7 @@ export const questions = {
       q: "Do you work with trusts and estates?",
       a: "Yes. The report is written so a trustee, a co-owner or an accountant can follow each figure back to its source.",
     },
+    whoSees,
     mess,
     nothingWrong,
     lawFirm,
@@ -180,6 +186,7 @@ export const questions = {
       q: "Is this a full joint interest audit at the operator’s office?",
       a: "No. We work from the bills and agreements you already receive. If what we find calls for a full audit of the operator’s books, we’ll say so.",
     },
+    whoSees,
     nothingWrong,
     lawFirm,
   ],

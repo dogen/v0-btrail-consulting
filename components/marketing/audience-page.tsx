@@ -13,7 +13,7 @@ import { Footer } from "./footer"
 import { Header } from "./header"
 import { HeroSection } from "./hero-section"
 import { SampleReport } from "./sample-report"
-import { DocumentsSection, HowItWorks, PricingSection } from "./text-sections"
+import { DocumentsSection, HowItWorks, PricingSection, RecordsSection } from "./text-sections"
 
 const receives: Record<OwnerKind, Receives> = {
   royalty: "Royalty checks",
@@ -37,6 +37,7 @@ export function AudiencePage({
         <HeroSection title={title} intro={intro} statement={statements[kind]} />
         <ChecksSection checks={checks[kind]} />
         <DocumentsSection kind={kind} />
+        <RecordsSection />
         <SampleReport report={reports[kind]} />
         <HowItWorks />
         <PricingSection />

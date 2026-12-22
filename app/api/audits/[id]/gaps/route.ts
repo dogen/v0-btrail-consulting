@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
 import { sql } from "@/lib/db"
-import { requireApiSession } from "@/lib/session"
+import { requireApiViewer } from "@/lib/session"
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const denied = await requireApiSession(request)
-  if (denied) return denied
+  const viewer = await requireApiViewer(request)
+  if (viewer instanceof NextResponse) return viewer
 
   const { id } = await params
   if (!z.string().uuid().safeParse(id).success) {
@@ -21,6 +21,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
            flags
     FROM gap_results
     WHERE audit_id = ${id}
+      AND EXISTS (
+        SELECT 1 FROM audits a
+        WHERE a.id = gap_results.audit_id
+          AND (${viewer.isAdmin}::boolean OR lower(a.owner_email) = ${viewer.email})
+      )
     ORDER BY production_month, well_api
   `
   return NextResponse.json(gaps)

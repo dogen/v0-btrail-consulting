@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Lock } from "lucide-react"
 import { SampleStatement } from "./sample-statement"
 import type { Statement } from "@/lib/marketing-content"
 
@@ -27,6 +28,15 @@ export function HeroSection({
               See a sample report
             </Link>
           </div>
+          <p className="mt-5 flex items-start gap-2.5">
+            <Lock aria-hidden="true" className="mt-1 size-4 shrink-0" />
+            <span>
+              Private by default.{" "}
+              <Link href="#records" className="underline underline-offset-[5px] hover:text-accent">
+                See how we protect your records
+              </Link>
+            </span>
+          </p>
         </div>
       </div>
       <SampleStatement statement={statement} />

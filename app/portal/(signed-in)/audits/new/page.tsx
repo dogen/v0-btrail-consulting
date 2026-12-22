@@ -1,8 +1,8 @@
 import { AuditUploadForm } from "@/components/audit/upload-form"
-import { requireSession } from "@/lib/session"
+import { requireViewer } from "@/lib/session"
 
 export default async function NewAuditPage() {
-  await requireSession()
+  const viewer = await requireViewer()
   return (
     <div className="max-w-7xl mx-auto space-y-6">
       <div>
@@ -12,7 +12,7 @@ export default async function NewAuditPage() {
         </p>
       </div>
 
-      <AuditUploadForm />
+      <AuditUploadForm showOwnerEmail={viewer.isAdmin} />
     </div>
   )
 }

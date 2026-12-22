@@ -9,6 +9,7 @@ const navLinks = [
   { href: "/royalty-owners", label: "Royalty owners" },
   { href: "/working-interest", label: "Working interest" },
   { href: "/#price", label: "Pricing" },
+  { href: "/#records", label: "Your privacy" },
   { href: "/#who", label: "About" },
   { href: "/#faq", label: "Questions" },
 ]

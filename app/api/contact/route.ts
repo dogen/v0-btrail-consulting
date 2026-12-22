@@ -14,7 +14,6 @@ const contactSchema = z.object({
     .max(200)
     .regex(/^[^\r\n]*$/, "Name must be on one line"),
   email: z.string().trim().email("A valid email is required").max(320),
-  phone: z.string().trim().max(40).optional().or(z.literal("")),
   location: z.string().trim().max(200).optional().or(z.literal("")),
   receives: z.enum(receivesOptions).optional(),
   message: z.string().trim().max(5000).optional().or(z.literal("")),
@@ -30,7 +29,7 @@ export async function POST(request: Request) {
       { status: 400 },
     )
   }
-  const { name, email, phone, location, receives, message, company } = parsed.data
+  const { name, email, location, receives, message, company } = parsed.data
 
   // Honeypot tripped: report success without sending anything.
   if (company) {
@@ -46,7 +45,6 @@ export async function POST(request: Request) {
   const lines = [
     `Name: ${name}`,
     `Email: ${email}`,
-    phone ? `Phone: ${phone}` : null,
     receives ? `Receives: ${receives}` : null,
     location ? `Well location: ${location}` : null,
     "",

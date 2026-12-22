@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { Lock } from "lucide-react"
 import { receivesOptions, type Receives } from "@/lib/marketing-content"
 
 const field =
@@ -42,18 +43,13 @@ export function ContactSection({ receives = "Not sure" }: { receives?: Receives 
             Request a free review
           </h2>
           <p className="mt-4 max-w-[46ch]">
-            Tell us what you receive and what looks off. Don’t send documents yet. We’ll reply with
-            what we need.
+            Tell us what you receive and what looks off. Don’t send documents yet. We’ll reply by
+            email within one business day.
           </p>
           <address className="mt-6 space-y-1 not-italic">
             <p>
               <a href="mailto:austin@btrail.io" className="underline underline-offset-[5px]">
                 austin@btrail.io
-              </a>
-            </p>
-            <p>
-              <a href="tel:+15128207033" className="underline underline-offset-[5px]">
-                (512) 820-7033
               </a>
             </p>
             <p>Bismarck, North Dakota</p>
@@ -78,10 +74,7 @@ export function ContactSection({ receives = "Not sure" }: { receives?: Receives 
             <Field label="Email" htmlFor="email">
               <input id="email" name="email" type="email" required maxLength={320} autoComplete="email" className={field} />
             </Field>
-            <Field label="Phone (optional)" htmlFor="phone">
-              <input id="phone" name="phone" type="tel" maxLength={40} autoComplete="tel" className={field} />
-            </Field>
-            <Field label="State or county of the wells (optional)" htmlFor="location">
+            <Field label="State or county of the wells (optional)" htmlFor="location" className="sm:col-span-2">
               <input id="location" name="location" maxLength={200} className={field} />
             </Field>
             <fieldset className="sm:col-span-2">
@@ -104,6 +97,13 @@ export function ContactSection({ receives = "Not sure" }: { receives?: Receives 
             <Field label="What looks off?" htmlFor="message" className="sm:col-span-2">
               <textarea id="message" name="message" rows={4} maxLength={5000} className={field} />
             </Field>
+            <p className="flex items-start gap-2.5 sm:col-span-2">
+              <Lock aria-hidden="true" className="mt-1 size-4 shrink-0" />
+              <span>
+                We use this only to answer you. Please leave out account, tax and Social Security
+                numbers.
+              </span>
+            </p>
             <div className="sm:col-span-2">
               <button
                 type="submit"
