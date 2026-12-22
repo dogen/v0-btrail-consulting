@@ -21,13 +21,13 @@ const steps = [
     number: "04",
     title: "AI-Native Forensic Analysis",
     description:
-      "Our royalty recovery engine — a local AI model running entirely on our own hardware — reconciles reported versus actual production, verifies pricing and deductions, and checks every calculation against your lease terms.",
+      "Our audit engine compares reported and actual production, checks pricing and deductions, and tests each calculation against your lease terms. A person reviews every finding before it reaches you.",
   },
   {
     number: "05",
     title: "Findings & Recovery",
     description:
-      "We deliver a comprehensive audit report documenting each discrepancy with supporting evidence, then assist with operator negotiations and provide expert testimony if needed. Our work product is designed to withstand legal scrutiny.",
+      "We deliver an audit report that documents each discrepancy and the source behind it, then help you take the findings to your operator.",
   },
 ]
 

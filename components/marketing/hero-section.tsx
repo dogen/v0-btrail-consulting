@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, FileText, TrendingUp, ShieldCheck } from "lucide-react"
+import { ArrowRight, FileText, Info, ShieldCheck } from "lucide-react"
 
 export function HeroSection() {
   return (
@@ -36,8 +36,8 @@ export function HeroSection() {
             <div className="mt-8 flex items-start gap-3 text-sm text-muted-foreground max-w-xl">
               <ShieldCheck className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
               <p>
-                Every document is analyzed by a local AI model on our own hardware.
-                Nothing goes to the cloud — the loop is closed, so your data can&apos;t leave it.
+                A person checks every finding against your documents before it goes in your
+                report. <Link href="#security" className="underline underline-offset-4">See how we handle your records</Link>.
               </p>
             </div>
           </div>
@@ -50,7 +50,7 @@ export function HeroSection() {
                 </div>
                 <div>
                   <p className="font-semibold text-foreground">Sample Audit Summary</p>
-                  <p className="text-sm text-muted-foreground">Bakken Formation, ND</p>
+                  <p className="text-sm text-muted-foreground">Fictional example, Bakken Formation, ND</p>
                 </div>
               </div>
               
@@ -75,8 +75,8 @@ export function HeroSection() {
               </div>
 
               <div className="mt-6 pt-6 border-t border-border flex items-center gap-2 text-sm text-muted-foreground">
-                <TrendingUp className="w-4 h-4 text-accent" />
-                <span>Average client recovery: 8-15% of total royalties</span>
+                <Info className="w-4 h-4 text-accent flex-shrink-0" />
+                <span>Made-up figures to show the format. Not a client result.</span>
               </div>
             </div>
 

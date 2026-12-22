@@ -1,23 +1,23 @@
-import { Cpu, CloudOff, FileLock, Lock } from "lucide-react"
+import { UserCheck, Server, FileLock, Lock } from "lucide-react"
 
 const safeguards = [
   {
-    icon: Cpu,
-    title: "Local model, local hardware",
+    icon: UserCheck,
+    title: "A person checks every finding",
     description:
-      "Analysis is performed by an AI model running entirely on machines we own and control. Your documents are never uploaded to a cloud AI provider or handed to a third-party processor.",
+      "Software reads your statements and does the arithmetic. Nothing goes into your report until a person has checked it against the source document.",
   },
   {
-    icon: CloudOff,
-    title: "A closed loop by design",
+    icon: Server,
+    title: "Who handles your documents",
     description:
-      "Data moves in one direction: from your records into your audit report. There is no outbound connection anywhere in the pipeline, so there is no path for your data to leave.",
+      "Files you upload are stored with our cloud database provider, Neon, and read by an AI service from Anthropic. We name them here so you can decide before you send anything.",
   },
   {
     icon: FileLock,
-    title: "Confidential end to end",
+    title: "Used only for your audit",
     description:
-      "Division orders, JIBs, production data, and revenue statements stay between you and us. Findings are delivered directly to you and shared with no one else.",
+      "We use your division orders, JIBs, production data, and revenue statements to do your audit. Findings go to you, and to no one else unless you ask us to share them.",
   },
 ]
 
@@ -30,12 +30,11 @@ export function SecuritySection() {
             Privacy &amp; Security
           </p>
           <h2 className="text-3xl md:text-4xl font-semibold mb-4 text-balance">
-            Your records never leave our hardware
+            How we handle your records
           </h2>
           <p className="text-primary-foreground/80 text-lg">
-            Royalty records are sensitive financial documents, and we treat them that way.
-            Our entire audit pipeline runs on a local AI model on our own hardware — no
-            cloud APIs, no third-party services, no external calls.
+            Royalty records are sensitive financial documents. Here is where yours go,
+            who reads them, and what we use them for.
           </p>
         </div>
 
@@ -59,8 +58,7 @@ export function SecuritySection() {
         <div className="mt-12 flex items-center gap-3 rounded-lg border border-primary-foreground/15 bg-primary-foreground/5 px-6 py-5">
           <Lock className="w-5 h-5 flex-shrink-0" />
           <p className="text-lg font-medium text-balance">
-            Because the loop is closed, data exfiltration isn&apos;t a policy promise —
-            it&apos;s an architectural impossibility.
+            Have a question about how a document will be used? Ask us before you send it.
           </p>
         </div>
       </div>
