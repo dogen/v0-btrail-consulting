@@ -13,7 +13,7 @@ import {
 import { Plus, FileSearch } from "lucide-react"
 import { sql } from "@/lib/db"
 import { formatCurrency, timeAgo } from "@/lib/format"
-import { requireSession } from "@/lib/session"
+import { requireViewer } from "@/lib/session"
 
 export const dynamic = "force-dynamic"
 
@@ -25,7 +25,7 @@ const statusConfig = {
 }
 
 export default async function AuditsPage() {
-  await requireSession()
+  const viewer = await requireViewer()
 
   const audits = await sql`
     SELECT a.id, a.reference, a.owner_name, a.state, a.status,
@@ -33,6 +33,7 @@ export default async function AuditsPage() {
            count(d.id)::int AS document_count
     FROM audits a
     LEFT JOIN audit_documents d ON d.audit_id = a.id
+    WHERE (${viewer.isAdmin}::boolean OR lower(a.owner_email) = ${viewer.email})
     GROUP BY a.id
     ORDER BY a.started_at DESC
     LIMIT 100

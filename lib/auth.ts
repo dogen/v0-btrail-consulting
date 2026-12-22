@@ -6,8 +6,9 @@ import { Pool } from "pg"
 // serverless instance is safe). The signing secret comes from AUTH_SECRET —
 // better-auth reads it (or BETTER_AUTH_SECRET) from the environment.
 //
-// Public sign-up is disabled: the portal lists every client's audits, so
-// accounts are created by us with `npm run user:create`.
+// Public sign-up is disabled: accounts are created by us with
+// `npm run user:create`. The sign-in email decides which audits a client can
+// see (lib/session.ts), so users must never be able to change it themselves.
 export const auth = betterAuth({
   database: new Pool({ connectionString: process.env.DATABASE_URL, max: 1 }),
   emailAndPassword: {
@@ -15,7 +16,7 @@ export const auth = betterAuth({
     disableSignUp: true,
   },
   session: {
-    expiresIn: 60 * 60 * 24 * 30, // 30 days, matching the old shared-password cookie
+    expiresIn: 60 * 60 * 24 * 7, // 7 days
     updateAge: 60 * 60 * 24, // 1 day
   },
   trustedOrigins: [

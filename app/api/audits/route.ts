@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
 import { sql } from "@/lib/db"
-import { requireApiSession } from "@/lib/session"
+import { requireApiViewer } from "@/lib/session"
 
 const createSchema = z.object({
   owner_name: z.string().trim().min(1, "Owner name is required").max(200),
@@ -10,8 +10,8 @@ const createSchema = z.object({
 })
 
 export async function POST(request: Request) {
-  const denied = await requireApiSession(request)
-  if (denied) return denied
+  const viewer = await requireApiViewer(request)
+  if (viewer instanceof NextResponse) return viewer
 
   const parsed = createSchema.safeParse(await request.json().catch(() => null))
   if (!parsed.success) {
@@ -21,7 +21,8 @@ export async function POST(request: Request) {
     )
   }
   const { owner_name, state } = parsed.data
-  const owner_email = parsed.data.owner_email || null
+  // A client's audit always belongs to their own sign-in email.
+  const owner_email = viewer.isAdmin ? parsed.data.owner_email || null : viewer.email
 
   const year = new Date().getFullYear()
 
@@ -56,8 +57,8 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request) {
-  const denied = await requireApiSession(request)
-  if (denied) return denied
+  const viewer = await requireApiViewer(request)
+  if (viewer instanceof NextResponse) return viewer
 
   const audits = await sql`
     SELECT a.id, a.reference, a.owner_name, a.state, a.status,
@@ -65,6 +66,7 @@ export async function GET(request: Request) {
            count(d.id)::int AS document_count
     FROM audits a
     LEFT JOIN audit_documents d ON d.audit_id = a.id
+    WHERE (${viewer.isAdmin}::boolean OR lower(a.owner_email) = ${viewer.email})
     GROUP BY a.id
     ORDER BY a.started_at DESC
     LIMIT 100

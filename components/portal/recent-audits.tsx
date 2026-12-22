@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight, FileSearch } from "lucide-react"
 import { sql } from "@/lib/db"
 import { formatCurrency, timeAgo } from "@/lib/format"
+import type { Viewer } from "@/lib/session"
 
 const statusConfig = {
   pending: { label: "Pending Review", variant: "secondary" as const, progress: 10 },
@@ -20,12 +21,13 @@ const stateNames: Record<string, string> = {
   CO: "Colorado",
 }
 
-export async function RecentAudits() {
+export async function RecentAudits({ viewer }: { viewer: Viewer }) {
   const audits = await sql`
     SELECT id, reference, owner_name, state, status,
            total_gap::float8 AS total_gap,
            coalesce(completed_at, started_at) AS last_update
     FROM audits
+    WHERE (${viewer.isAdmin}::boolean OR lower(owner_email) = ${viewer.email})
     ORDER BY started_at DESC
     LIMIT 3
   `

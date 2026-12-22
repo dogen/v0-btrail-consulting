@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Upload, FileText, X, Loader2 } from "lucide-react"
 import { submitAudit, MAX_FILE_BYTES } from "@/lib/audit-api"
 
-export function AuditUploadForm() {
+export function AuditUploadForm({ showOwnerEmail }: { showOwnerEmail: boolean }) {
   const router = useRouter()
   const [files, setFiles] = useState<File[]>([])
   const [ownerName, setOwnerName] = useState("")
@@ -164,26 +164,26 @@ export function AuditUploadForm() {
               <Label htmlFor="owner-name">Owner Name *</Label>
               <Input
                 id="owner-name"
-                placeholder="e.g., Diana Skarphol"
+                placeholder="e.g., Jane Smith"
                 value={ownerName}
                 onChange={(e) => setOwnerName(e.target.value)}
                 required
               />
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="owner-email">Email (optional)</Label>
+            {showOwnerEmail && <div className="space-y-2">
+              <Label htmlFor="owner-email">Client&apos;s portal email</Label>
               <Input
                 id="owner-email"
                 type="email"
-                placeholder="diana@example.com"
+                placeholder="jane@example.com"
                 value={ownerEmail}
                 onChange={(e) => setOwnerEmail(e.target.value)}
               />
               <p className="text-xs text-muted-foreground">
-                We&apos;ll send the completed report to this address
+                Only the client who signs in with this email can see the audit
               </p>
-            </div>
+            </div>}
 
             <div className="space-y-2">
               <Label htmlFor="state">State</Label>

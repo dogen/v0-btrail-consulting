@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -10,7 +9,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { signIn } from "@/lib/auth-client"
 
 export default function LoginPage() {
-  const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState("")
 
@@ -32,8 +30,8 @@ export default function LoginPage() {
         return
       }
 
-      router.push("/portal")
-      router.refresh()
+      // Full page load: the router may have cached the signed-out redirect.
+      window.location.assign("/portal")
     } catch {
       setError("Could not reach the server. Please try again.")
       setIsLoading(false)
@@ -98,7 +96,7 @@ export default function LoginPage() {
 
             <div className="mt-6 text-center text-sm text-muted-foreground">
               Don&apos;t have an account?{" "}
-              <Link href="#contact" className="text-accent hover:underline">
+              <Link href="/#contact" className="text-accent hover:underline">
                 Contact us
               </Link>{" "}
               to get started.

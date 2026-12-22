@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -14,18 +13,12 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Bell, Search, Menu, User, LogOut } from "lucide-react"
 import { PortalMobileNav } from "./mobile-nav"
-import { signOut, useSession } from "@/lib/auth-client"
+import { useSession } from "@/lib/auth-client"
+import { signOutAndLeave } from "@/lib/sign-out"
 
 export function PortalHeader() {
-  const router = useRouter()
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const { data: session } = useSession()
-
-  const handleSignOut = async () => {
-    await signOut()
-    router.push("/portal/login")
-    router.refresh()
-  }
 
   return (
     <>
@@ -71,7 +64,7 @@ export function PortalHeader() {
                   <p className="text-xs text-muted-foreground font-normal">{session?.user.email ?? ""}</p>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={handleSignOut}>
+                <DropdownMenuItem onSelect={signOutAndLeave}>
                   <LogOut className="w-4 h-4 mr-2" />
                   Sign Out
                 </DropdownMenuItem>
