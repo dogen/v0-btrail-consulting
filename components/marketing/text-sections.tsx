@@ -1,6 +1,6 @@
 import Link from "next/link"
 import type { OwnerKind } from "@/lib/marketing-content"
-import { documents, monthlyFee } from "@/lib/marketing-content"
+import { documents } from "@/lib/marketing-content"
 import { Section } from "./section"
 
 function Columns({ items }: { items: { title: string; body: string }[] }) {
@@ -64,16 +64,17 @@ export function PricingSection() {
       </p>
       <p className="max-w-[62ch]">
         The review is free. The flat fee covers the audit and applies even if we find nothing. The
-        20% is owed only after the operator pays you.
+        20% applies only to money recovered from the audit, and is owed only after the operator pays
+        you.
       </p>
       <div className="mt-9 max-w-[62ch] border-t border-white/50 pt-5">
-        <h3 className="mb-2 text-[21px] font-bold leading-tight">
-          Monthly tracking{monthlyFee ? `: ${monthlyFee}` : ""}
+        <h3 className="mb-2 text-[clamp(1.5rem,2.4vw,2.1rem)] font-bold leading-tight tracking-[-0.025em]">
+          Monthly tracking: $300 a month
         </h3>
         <p>
-          Optional, after the audit. It covers reading each new statement, a written report every
-          month, and direct access to the person who prepared it.
-          {!monthlyFee && " Ask for the monthly fee when you request your free review."}
+          Optional, after the audit, for owners with fewer than 20 wells. It covers reading each new
+          statement, a written report every month, and direct access to the person who prepared it.
+          If you have 20 wells or more, we’ll quote a price after the free review.
         </p>
       </div>
     </Section>

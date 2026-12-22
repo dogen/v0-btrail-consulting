@@ -74,12 +74,6 @@ export const reports: Record<OwnerKind, Report> = {
   },
 }
 
-/**
- * Monthly tracking price, e.g. "$250 a month". While null, the pricing section
- * says the fee is available on request.
- */
-export const monthlyFee: string | null = null
-
 export type MonthlyReport = {
   subject: string
   summary: string
@@ -212,6 +206,10 @@ const tracking: Question = {
   q: "Do I have to sign up for monthly tracking?",
   a: "No. The audit stands on its own. Many errors repeat or come back, though, so tracking is there if you want someone reading every statement after the audit ends.",
 }
+const trackingCost: Question = {
+  q: "What does monthly tracking cost?",
+  a: "$300 a month if you have fewer than 20 wells. For 20 or more, we’ll quote a price after the free review. The 20% share applies only to money recovered from the audit, not to monthly tracking.",
+}
 const lawFirm: Question = {
   q: "Are you a law firm?",
   a: "No. We don’t give legal advice. We do the accounting, and your attorney can use the report.",
@@ -232,6 +230,7 @@ export const questions = {
     },
     nothingWrong,
     tracking,
+    trackingCost,
     lawFirm,
   ],
   royalty: [
@@ -248,6 +247,7 @@ export const questions = {
     mess,
     nothingWrong,
     tracking,
+    trackingCost,
     lawFirm,
   ],
   working: [
@@ -266,6 +266,7 @@ export const questions = {
     whoSees,
     nothingWrong,
     tracking,
+    trackingCost,
     lawFirm,
   ],
 }

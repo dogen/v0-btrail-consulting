@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Btrail",
   },
   description:
-    "Royalty and joint interest audits, with concierge monthly tracking, for mineral and working-interest owners. $1,500 flat plus 20% of money you collect. The first review is free.",
+    "Royalty and joint interest audits, with concierge monthly tracking, for mineral and working-interest owners. Audits are $1,500 flat plus 20% of money you collect. The first review is free.",
   openGraph: { siteName: "Btrail", type: "website" },
   twitter: { card: "summary_large_image" },
 }
